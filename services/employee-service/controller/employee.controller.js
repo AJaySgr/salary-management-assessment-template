@@ -36,4 +36,29 @@ export const deleteEmployee = async (req, res) => {
     res.status(204).send();
 };
 
+export const calculateSalary = async (req, res) => {
+    const employee = await EmployeeModel.getEmployeeById(req.params.id);
+
+    if (!employee) {
+        return res.status(404).json({ message: 'Employee not found' });
+    }
+
+    let deductionRate = 0;
+
+    if (employee.country === 'India') deductionRate = 0.1;
+    else if (employee.country === 'United States') deductionRate = 0.12;
+
+    const deduction = employee.salary * deductionRate;
+    const net = employee.salary - deduction;
+
+    res.status(200).json({
+        employeeId: employee.id,
+        country: employee.country,
+        gross: employee.salary,
+        deduction,
+        net,
+    });
+};
+
+
 
