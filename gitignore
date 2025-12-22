@@ -1,0 +1,17 @@
+# dependencies
+/node_modules
+
+
+
+# env files
+.env
+.cache
+
+.vscode
+
+/build
+
+/logs
+
+
+
