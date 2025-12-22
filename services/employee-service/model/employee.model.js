@@ -55,5 +55,11 @@ export const getCountrySalaryMetrics = async (country) => {
     );
 };
 
+export const getJobSalaryAverage = async (jobTitle) => {
+    const db = await getDB();
 
-
+    return db.get(
+        `SELECT AVG(salary) as average FROM employees WHERE job_title = ?`,
+        jobTitle
+    );
+};

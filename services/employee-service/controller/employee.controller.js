@@ -61,4 +61,7 @@ export const getCountryMetrics = async (req, res) => {
     res.status(200).json(metrics);
 };
 
-
+export const getJobMetrics = async (req, res) => {
+    const result = await EmployeeModel.getJobSalaryAverage(req.params.job);
+    res.status(200).json(result);
+};
