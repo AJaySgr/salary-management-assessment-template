@@ -35,4 +35,10 @@ export const updateEmployee = async (id, fields) => {
     );
 };
 
+export const deleteEmployee = async (id) => {
+    const db = await getDB();
+    await db.run(`DELETE FROM employees WHERE id = ?`, id);
+};
+
+
 

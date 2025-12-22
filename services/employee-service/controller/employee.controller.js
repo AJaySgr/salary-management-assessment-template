@@ -29,4 +29,14 @@ export const updateEmployee = async (req, res) => {
     res.status(200).json({ message: 'Employee updated' });
 };
 
+it('should delete employee', async () => {
+    const res = await request(app).delete('/employees/1');
+    expect(res.statusCode).toBe(204);
+});
+
+export const deleteEmployee = async (req, res) => {
+    await EmployeeModel.deleteEmployee(req.params.id);
+    res.status(204).send();
+};
+
 
