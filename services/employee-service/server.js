@@ -6,6 +6,6 @@ const PORT = process.env.PORT || 3000;
 (async () => {
     await migrate();
     app.listen(PORT, () => {
-        console.log(`Employee service running on ${PORT}`);
+        console.info(`Employee service running on ${PORT}`);
     });
 })();
