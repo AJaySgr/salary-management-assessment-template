@@ -1,5 +1,11 @@
 import app from './app.js';
+import { migrate } from './config/migrate.js';
 
-app.listen(3001, () => {
-    console.log('Employee service running on 3001');
-});
+const PORT = process.env.PORT || 3000;
+
+(async () => {
+    await migrate();
+    app.listen(PORT, () => {
+        console.log(`Employee service running on ${PORT}`);
+    });
+})();
