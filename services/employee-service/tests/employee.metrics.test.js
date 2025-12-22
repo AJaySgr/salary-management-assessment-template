@@ -10,4 +10,12 @@ describe('Salary metrics', () => {
         expect(res.body).toHaveProperty('max');
         expect(res.body).toHaveProperty('average');
     });
+
+    it('should return average salary by job title', async () => {
+        const res = await request(app).get('/employees/metrics/job/Engineer');
+
+        expect(res.statusCode).toBe(200);
+        expect(res.body).toHaveProperty('average');
+    });
+
 });
