@@ -32,14 +32,14 @@ describe('Employee CRUD', () => {
     });
 
     it('should return list of employees', async () => {
-        const res = await request(app).get('/employees/list');
+        const res = await request(app).get('/employees');
 
         expect(res.statusCode).toBe(200);
         expect(Array.isArray(res.body)).toBe(true);
     });
 
     it('should return 404 for non existing employee', async () => {
-        const res = await request(app).get('/employees/9999');
+        const res = await request(app).get('/employees/99990');
         expect(res.statusCode).toBe(404);
     });
 
