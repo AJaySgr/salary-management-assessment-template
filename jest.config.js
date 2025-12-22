@@ -1,4 +1,4 @@
 export default {
     testEnvironment: 'node',
-    setupFilesAfterEnv: ['./tests/setup.js'],
+    setupFilesAfterEnv: ['<rootDir>/tests/setup.js'],
 };
