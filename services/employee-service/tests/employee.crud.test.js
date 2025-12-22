@@ -39,7 +39,7 @@ it('should create an employee and return 201', async () => {
 });
 
 it('should return list of employees', async () => {
-    const res = await request(app).get('/employees');
+    const res = await request(app).get('/employees/list');
 
     expect(res.statusCode).toBe(200);
     expect(Array.isArray(res.body)).toBe(true);
@@ -58,4 +58,8 @@ it('should update employee salary', async () => {
     expect(res.statusCode).toBe(200);
 });
 
+it('should delete employee', async () => {
+    const res = await request(app).delete('/employees/1');
+    expect(res.statusCode).toBe(204);
+});
 

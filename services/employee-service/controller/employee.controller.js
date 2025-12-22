@@ -9,10 +9,11 @@ export const createEmployee = async (req, res) => {
     });
 };
 
-export const getEmployees = async (req, res) => {
+export const listEmployees = async (req, res) => {
     const employees = await EmployeeModel.getAllEmployees();
     res.status(200).json(employees);
 };
+
 
 export const getEmployee = async (req, res) => {
     const employee = await EmployeeModel.getEmployeeById(req.params.id);
@@ -29,10 +30,6 @@ export const updateEmployee = async (req, res) => {
     res.status(200).json({ message: 'Employee updated' });
 };
 
-it('should delete employee', async () => {
-    const res = await request(app).delete('/employees/1');
-    expect(res.statusCode).toBe(204);
-});
 
 export const deleteEmployee = async (req, res) => {
     await EmployeeModel.deleteEmployee(req.params.id);
