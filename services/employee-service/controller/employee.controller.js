@@ -1,4 +1,8 @@
 import * as EmployeeModel from '../model/employee.model.js';
+import { calculateNetSalary } from '../../../shared/utils/salary.util.js';
+
+const { deduction, net } = calculateNetSalary(employee.salary, employee.country);
+
 
 export const createEmployee = async (req, res) => {
     const employee = await EmployeeModel.createEmployee(req.body);
