@@ -40,5 +40,20 @@ export const deleteEmployee = async (id) => {
     await db.run(`DELETE FROM employees WHERE id = ?`, id);
 };
 
+export const getCountrySalaryMetrics = async (country) => {
+    const db = await getDB();
+
+    return db.get(
+        `
+    SELECT 
+      MIN(salary) as min,
+      MAX(salary) as max,
+      AVG(salary) as average
+    FROM employees WHERE country = ?
+    `,
+        country
+    );
+};
+
 
 

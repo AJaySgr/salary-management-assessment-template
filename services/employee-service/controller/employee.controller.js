@@ -56,5 +56,9 @@ export const calculateSalary = async (req, res) => {
     });
 };
 
+export const getCountryMetrics = async (req, res) => {
+    const metrics = await EmployeeModel.getCountrySalaryMetrics(req.params.country);
+    res.status(200).json(metrics);
+};
 
 
