@@ -1,7 +1,6 @@
 import * as EmployeeModel from '../model/employee.model.js';
 import { calculateNetSalary } from '../../../shared/utils/salary.util.js';
 
-const { deduction, net } = calculateNetSalary(employee.salary, employee.country);
 
 
 export const createEmployee = async (req, res) => {
@@ -46,14 +45,7 @@ export const calculateSalary = async (req, res) => {
     if (!employee) {
         return res.status(404).json({ message: 'Employee not found' });
     }
-
-    let deductionRate = 0;
-
-    if (employee.country === 'India') deductionRate = 0.1;
-    else if (employee.country === 'United States') deductionRate = 0.12;
-
-    const deduction = employee.salary * deductionRate;
-    const net = employee.salary - deduction;
+    const { deduction, net } = calculateNetSalary(employee.salary, employee.country);
 
     res.status(200).json({
         employeeId: employee.id,
