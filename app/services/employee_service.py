@@ -9,6 +9,8 @@ def create_employee(db: Session, data):
     db.refresh(employee)
     return employee
 
+def get_employee(db: Session, employee_id: str):
+    return db.query(Employee).filter(Employee.id == employee_id).first()
 
 
 
