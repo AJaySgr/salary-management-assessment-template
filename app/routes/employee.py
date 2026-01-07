@@ -4,7 +4,7 @@ from app.schemas.employee import EmployeeCreate, EmployeeResponse
 from app.services.employee_service import create_employee
 from app.core.database import SessionLocal
 
-router = APIRouter(prefix="/employees", tags=["Employees"])
+router = APIRouter()
 
 def get_db():
     db = SessionLocal()

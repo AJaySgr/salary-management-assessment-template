@@ -3,7 +3,6 @@ from sqlalchemy.orm import Session
 from app.models.employee import Employee
 
 def create_employee(db: Session, data):
-    logger.info("Creating employee")
     employee = Employee(**data.dict())
     db.add(employee)
     db.commit()

@@ -1,13 +1,14 @@
 from fastapi import FastAPI
 from app.routes import users
 from app.routes import employee
+from app.core.database import Base, engine
 
 app = FastAPI(title="User Service")
 
+Base.metadata.create_all(bind=engine)
+
 app.include_router(users.router, prefix="/users", tags=["Users"])
-app.include_router(employee.router, prefix="/employee", tags=["Employee"])
-
-
+app.include_router(employee.router, prefix="/employees", tags=["Employees"])
 
 @app.get("/health")
 async def health():
