@@ -12,9 +12,11 @@ def test_create_employee_success():
         "country": "India",
         "salary": 100000
     })
-
     assert response.status_code == 201
-    body = response.json()
-    assert body["full_name"] == "Ravi Kumar"
-    assert body["salary"] == 100000
-    assert "id" in body
+    data = response.json()
+
+    assert data["full_name"] == "Ravi Kumar"
+    assert data["job_title"] == "Backend Engineer"
+    assert data["country"] == "India"
+    assert data["salary"] == 100000
+    assert "id" in data
