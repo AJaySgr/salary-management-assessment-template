@@ -37,3 +37,22 @@ def test_get_employee_by_id_success():
     data = response.json()
     assert data["id"] == emp_id
     assert data["full_name"] == "Anita Sharma"
+
+def test_update_employee():
+    emp = client.post("/employees", json={
+        "full_name": "Raj",
+        "job_title": "Dev",
+        "country": "India",
+        "salary": 80000
+    }).json()
+
+    response = client.put(f"/employees/{emp['id']}", json={
+        "full_name": "Raj Kumar",
+        "job_title": "Senior Dev",
+        "country": "India",
+        "salary": 100000
+    })
+
+    assert response.status_code == 200
+    assert response.json()["job_title"] == "Senior Dev"
+
