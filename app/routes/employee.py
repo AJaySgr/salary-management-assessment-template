@@ -48,3 +48,5 @@ async def salary(employee_id: str, db: Session = Depends(get_db)):
     if not employee:
         raise HTTPException(status_code=404, detail="Employee not found")
     return calculate_salary(employee)
+
+##SALARY METRICS
