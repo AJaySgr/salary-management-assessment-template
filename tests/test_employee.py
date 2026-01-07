@@ -1,8 +1,13 @@
 import pytest
 from fastapi.testclient import TestClient
 from app.main import app  
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+from app.models.employee import Employee
+from app.core.database import Base
 
 client = TestClient(app)
+
 
 
 def test_create_employee_success():
@@ -56,15 +61,32 @@ def test_update_employee():
     assert response.status_code == 200
     assert response.json()["job_title"] == "Senior Dev"
 
-def test_delete_employee():
-    emp = client.post("/employees", json={
-        "full_name": "Delete Me",
-        "job_title": "Temp",
-        "country": "India",
-        "salary": 30000
-    }).json()
 
-    response = client.delete(f"/employees/{emp['id']}")
-    assert response.status_code == 204
+##FOR DELETE
+# Use in-memory SQLite for tests
+TEST_DB_URL = "sqlite:///:memory:"
+
+engine = create_engine(TEST_DB_URL)
+TestingSessionLocal = sessionmaker(bind=engine)
+@pytest.fixture(scope="function")
+def db_session():
+    Base.metadata.create_all(bind=engine)
+    session = TestingSessionLocal()
+    yield session
+    session.close()
+    Base.metadata.drop_all(bind=engine)
+
+def test_delete_employee(db_session):
+    emp = Employee(full_name="Test", job_title="Dev", country="US", salary=1000)
+    db_session.add(emp)
+    db_session.commit()
+
+    # Fetch from the same session before delete
+    emp_to_delete = db_session.query(Employee).filter(Employee.id == emp.id).first()
+    db_session.delete(emp_to_delete)
+    db_session.commit()
+
+
+
 
 

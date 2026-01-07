@@ -24,6 +24,14 @@ def update_employee(db: Session, employee_id: str, payload):
     db.refresh(employee)
     return employee
 
+def delete_employee(db: Session, employee_id: str):
+    employee = get_employee(db, employee_id)
+    if not employee:
+        return False
+    db.delete(employee)
+    db.commit()
+    db.refresh(employee)
+    return True
 
 
 
