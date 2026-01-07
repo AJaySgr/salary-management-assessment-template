@@ -10,7 +10,6 @@ class UserService:
     @staticmethod
     def hash_password(password: str) -> str:
         # Bcrypt limit: 72 bytes
-        print("Password before hash:", password, "Bytes:", len(password.encode("utf-8")))
         truncated = password[:72]
         return pwd_context.hash(truncated)
 

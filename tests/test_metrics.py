@@ -4,7 +4,7 @@ from app.main import app
 client = TestClient(app)
 
 def test_salary_metrics_by_country():
-    response = client.get("/metrics/country/India")
+    response = client.get("/employees/metrics/country/India")
 
     assert response.status_code == 200
     data = response.json()
@@ -15,7 +15,7 @@ def test_salary_metrics_by_country():
 
 
 def test_salary_metrics_by_job_title():
-    response = client.get("/metrics/job-title/Developer")
+    response = client.get("/employees/metrics/job-title/Developer")
 
     assert response.status_code == 200
     assert "avg_salary" in response.json()
