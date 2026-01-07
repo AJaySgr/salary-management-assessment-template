@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from app.schemas.employee import EmployeeCreate, EmployeeResponse
-from app.services.employee_service import create_employee, get_employee
+from app.services.employee_service import create_employee, get_employee, update_employee
 from app.core.database import SessionLocal
 from fastapi import HTTPException
 
@@ -21,6 +21,13 @@ async def create(payload: EmployeeCreate, db: Session = Depends(get_db)):
 @router.get("/{employee_id}", response_model=EmployeeResponse)
 async def get(employee_id: str, db: Session = Depends(get_db)):
     employee = get_employee(db, employee_id)
+    if not employee:
+        raise HTTPException(status_code=404, detail="Employee not found")
+    return employee
+
+@router.put("/{employee_id}", response_model=EmployeeResponse)
+async def update(employee_id: str, payload: EmployeeCreate, db: Session = Depends(get_db)):
+    employee = update_employee(db, employee_id, payload)
     if not employee:
         raise HTTPException(status_code=404, detail="Employee not found")
     return employee
