@@ -20,3 +20,20 @@ def test_create_employee_success():
     assert data["country"] == "India"
     assert data["salary"] == 100000
     assert "id" in data
+
+def test_get_employee_by_id_success():
+    create = client.post("/employees", json={
+        "full_name": "Anita Sharma",
+        "job_title": "QA Engineer",
+        "country": "India",
+        "salary": 70000
+    })
+
+    emp_id = create.json()["id"]
+
+    response = client.get(f"/employees/{emp_id}")
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["id"] == emp_id
+    assert data["full_name"] == "Anita Sharma"
