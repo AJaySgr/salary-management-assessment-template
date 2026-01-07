@@ -56,3 +56,15 @@ def test_update_employee():
     assert response.status_code == 200
     assert response.json()["job_title"] == "Senior Dev"
 
+def test_delete_employee():
+    emp = client.post("/employees", json={
+        "full_name": "Delete Me",
+        "job_title": "Temp",
+        "country": "India",
+        "salary": 30000
+    }).json()
+
+    response = client.delete(f"/employees/{emp['id']}")
+    assert response.status_code == 204
+
+
