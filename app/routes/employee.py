@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from app.schemas.employee import EmployeeCreate, EmployeeResponse
 from app.services.employee_service import create_employee, get_employee, update_employee, delete_employee
+from app.services.salary_service import calculate_salary
 from app.core.database import SessionLocal
 from fastapi import HTTPException
 
@@ -37,3 +38,13 @@ async def delete(employee_id: str, db: Session = Depends(get_db)):
     deleted = delete_employee(db, employee_id)
     if not deleted:
         raise HTTPException(status_code=404, detail="Employee not found")
+    
+
+##SALARY CALCULATION
+
+@router.get("/{employee_id}/salary")
+async def salary(employee_id: str, db: Session = Depends(get_db)):
+    employee = get_employee(db, employee_id)
+    if not employee:
+        raise HTTPException(status_code=404, detail="Employee not found")
+    return calculate_salary(employee)
