@@ -9,9 +9,9 @@ def test_create_user_success():
     payload = {
         "full_name": "John Doe",
         "email": "john.doe@test.com",
-        "password": "StrongPass@123"
+        "password": "Pass@123"
     }
-
+    print("Password bytes length:", len(payload["password"].encode("utf-8")))
     response = client.post("/users/", json=payload)
 
     assert response.status_code == 201

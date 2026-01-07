@@ -3,10 +3,10 @@ uvicorn[standard]
 
 sqlalchemy
 alembic
+jwt
 
 pydantic
 pydantic-settings
-
 python-jose[cryptography]
 passlib[bcrypt]
 
